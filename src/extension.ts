@@ -1,4 +1,5 @@
 import {
+    CodeActionKind,
     type DecorationOptions,
     DecorationRangeBehavior,
     type Diagnostic,
@@ -49,6 +50,7 @@ import {
     isTunnelReturnArrow,
 } from "./utils/divert-context";
 import { includeCtrlClick, suggestionsInclude } from "./utils/include-utility";
+import { checkUnescapedUrls, escapeInkUrlActions, inkUrlLinkProvider } from "./utils/ink-urls";
 import { knotRunCodeLensProvider } from "./utils/knot-codelens";
 import { knotCompletionProvider, knotDefinitionProvider, registerInsertIncludeCommand } from "./utils/knot-utility";
 import { buildUnknownHashtagCommandIndex, findHashtagSegment, findMatchingHashtagCommand } from "./utils/pixi-vn-hashtag";
@@ -504,12 +506,22 @@ export function activate(context: ExtensionContext) {
     // Initial diagnostics for all open ink files
 
     const diagnostics = languages.createDiagnosticCollection("ink");
-    context.subscriptions.push(diagnostics);
+    context.subscriptions.push(
+        diagnostics,
+        languages.registerDocumentLinkProvider("ink", inkUrlLinkProvider),
+        languages.registerCodeActionsProvider(
+            "ink",
+            { provideCodeActions: (doc, _range, context) => escapeInkUrlActions(doc, context.diagnostics) },
+            { providedCodeActionKinds: [CodeActionKind.QuickFix] },
+        ),
+    );
 
     const refreshDiagnostics = async (doc: TextDocument) => {
+        const version = doc.version;
         const list: Diagnostic[] = [];
         updateDiagnostics(doc, list);
         checkIncludes(doc, list);
+        checkUnescapedUrls(doc, list);
         checkPixiVnUnimplementedFunctions(doc, list);
         checkPixiVnInkFunctionDeclarations(doc, list);
         checkPixiVnFunctionCallHints(doc, list);
@@ -519,7 +531,7 @@ export function activate(context: ExtensionContext) {
         checkPixiVnLikelyUnknownHashtagCommandSchemaIssues(doc, list);
         checkPixiVnHashtagKeySchemaIssues(doc, list);
         await checkPixiVnJsonSchemaValidation(doc, list);
-        diagnostics.set(doc.uri, list);
+        if (!doc.isClosed && version === doc.version) diagnostics.set(doc.uri, list);
     };
 
     for (const doc of workspace.textDocuments) {

@@ -1,8 +1,9 @@
 {
   "compilerOptions": {
-    "module": "Node16",
+    "module": "Node20",
     "target": "ES2022",
     "lib": ["ES2022"],
+    "types": ["node", "mocha", "vscode"],
     "sourceMap": true,
     "rootDir": "src",
     "skipLibCheck": true,
@@ -12,5 +13,6 @@
     // "noFallthroughCasesInSwitch": true, /* Report errors for fallthrough cases in switch statement. */
     // "noUnusedParameters": true,  /* Report errors on unused parameters. */
   },
-  "include": ["src/webview/**/*.ts"]
+  "include": ["src/**/*.ts"],
+  "exclude": ["src/webview"]
 }

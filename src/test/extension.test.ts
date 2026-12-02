@@ -852,7 +852,7 @@ suite('Extension Test Suite', () => {
 		return registry.loadGrammar('source.ink');
 	}
 
-	function tokenizeInkLines(grammar: any, lines: string[]) {
+	function tokenizeInkLines(grammar: import("vscode-textmate").IGrammar, lines: string[]) {
 		const vsctm = require('vscode-textmate');
 		let ruleStack = vsctm.INITIAL;
 		return lines.map((line) => {
