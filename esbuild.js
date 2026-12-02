@@ -33,9 +33,7 @@ async function main() {
         sourcesContent: false,
         platform: "node",
         outfile: "dist/extension.js",
-        // "vite" is never actually imported at runtime: it's only reached through a dynamic
-        // import() inside @drincs/pixi-vn/vite's `buildStart` hook, which our code never calls.
-        external: ["vscode", "vite"],
+        external: ["vscode"],
         logLevel: "silent",
         plugins: [
             /* add to the end of plugins array */

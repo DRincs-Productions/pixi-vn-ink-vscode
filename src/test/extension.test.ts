@@ -1228,12 +1228,12 @@ suite('Extension Test Suite', () => {
 
 	test('isRefParameterContext: true only for ref right after ( or , on a knot/function header line', () => {
 		assert.strictEqual(
-			isRefParameterContext('=== function move_to_supporter(ref item_state, new_supporter) ===', 32),
+			isRefParameterContext('=== function move_to_supporter(ref item_state, new_supporter) ===', 31),
 			true,
 			'ref right after the opening (',
 		);
 		assert.strictEqual(
-			isRefParameterContext('== cook_with(nameOfThing, ref thingToBoil) ==', 27),
+			isRefParameterContext('== cook_with(nameOfThing, ref thingToBoil) ==', 26),
 			true,
 			'ref right after a comma',
 		);

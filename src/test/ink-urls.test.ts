@@ -57,7 +57,7 @@ suite("Ink editor URLs", () => {
         const links = await vscode.commands.executeCommand<vscode.DocumentLink[]>("vscode.executeLinkProvider", document.uri);
         const inkLinks = links.filter((link) => document.getText(link.range).includes("\\"));
         assert.deepEqual(inkLinks.map((link) => [document.getText(link.range), link.target?.toString(true)]), [
-            [escaped, "https://example.com"],
+            [escaped, "https://example.com/"],
             [second, "http://other.example/path?q=1"],
         ]);
         assert.equal(links.filter((link) => document.getText(link.range) === "https://native.example").length, 1);

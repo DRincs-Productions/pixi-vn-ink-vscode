@@ -7,9 +7,14 @@ import {
     type InkTextReplaceInfo,
 } from "@drincs/pixi-vn-ink/dev-api";
 import { InkCompiler } from "@drincs/pixi-vn-ink/parser";
-import { PIXIVN_DEV_API_ASSETS_MANIFEST, PIXIVN_DEV_API_CHARACTERS, PIXIVN_DEV_API_LABELS } from "@drincs/pixi-vn/vite";
 import type { ExtensionContext } from "vscode";
 import { l10n, window, workspace } from "vscode";
+
+// The Pixi'VN Vite entry point loads Vite itself, which the extension host does not need.
+const PIXIVN_DEV_API_CHARACTERS: typeof import("@drincs/pixi-vn/vite").PIXIVN_DEV_API_CHARACTERS = "/__pixi-vn/characters";
+const PIXIVN_DEV_API_LABELS: typeof import("@drincs/pixi-vn/vite").PIXIVN_DEV_API_LABELS = "/__pixi-vn/labels";
+const PIXIVN_DEV_API_ASSETS_MANIFEST: typeof import("@drincs/pixi-vn/vite").PIXIVN_DEV_API_ASSETS_MANIFEST =
+    "/__pixi-vn/assets/manifest";
 
 const ONE_MINUTE_MS = 60_000;
 const FOUR_MINUTES_MS = 4 * ONE_MINUTE_MS;

@@ -38,6 +38,8 @@ const json = convertInkToJson(`=== ${PIXI_VN_START_LABEL} ===\n${source}`, {
 });
 
 addBaseHashtagCommands();
+// Pixi'VN records the browser location in each history entry.
+globalThis.window = { location: { pathname: "/", hash: "" } };
 await Game.init();
 await importJson(json);
 

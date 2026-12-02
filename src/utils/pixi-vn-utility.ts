@@ -393,7 +393,13 @@ function rewriteStepTextReplaces(
         if (changed) choices = newChoices as typeof choices;
     }
 
-    return changed ? { ...step, dialogue, choices } : step;
+    return changed
+        ? {
+              ...step,
+              ...(dialogue !== step.dialogue ? { dialogue } : {}),
+              ...(choices !== step.choices ? { choices } : {}),
+          }
+        : step;
 }
 
 /**

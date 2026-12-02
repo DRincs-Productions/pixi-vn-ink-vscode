@@ -8,6 +8,7 @@ import { includeCtrlClick, suggestionsInclude } from '../utils/include-utility';
 suite('INCLUDE autocompletion & Ctrl+Click Test Suite', () => {
 	let root: string;
 	const config = vscode.workspace.getConfiguration('ink');
+	const previousRoot = config.inspect<string>('rootFolder')?.globalValue;
 
 	function write(relPath: string, content: string) {
 		const full = path.join(root, relPath);
@@ -29,14 +30,11 @@ suite('INCLUDE autocompletion & Ctrl+Click Test Suite', () => {
 
 	suiteSetup(async () => {
 		root = fs.mkdtempSync(path.join(os.tmpdir(), 'ink-include-nav-'));
-		vscode.workspace.updateWorkspaceFolders(vscode.workspace.workspaceFolders?.length ?? 0, null, {
-			uri: vscode.Uri.file(root),
-		});
-		await config.update('rootFolder', '', vscode.ConfigurationTarget.Global);
+		await config.update('rootFolder', root, vscode.ConfigurationTarget.Global);
 	});
 
 	suiteTeardown(async () => {
-		await config.update('rootFolder', undefined, vscode.ConfigurationTarget.Global);
+		await config.update('rootFolder', previousRoot, vscode.ConfigurationTarget.Global);
 		fs.rmSync(root, { recursive: true, force: true });
 	});
 
@@ -128,7 +126,7 @@ suite('INCLUDE autocompletion & Ctrl+Click Test Suite', () => {
 				undefined as unknown as vscode.CancellationToken,
 			)) as vscode.LocationLink[] | undefined;
 			assert.strictEqual(links?.length, 1);
-			assert.strictEqual(links[0].targetUri.fsPath, path.join(root, 'shared.ink'));
+			assert.strictEqual(links[0].targetUri.toString(), vscode.Uri.file(path.join(root, 'shared.ink')).toString());
 		});
 
 		test('cursor on a nested subpath resolves to the file inside that subfolder', async () => {
@@ -140,7 +138,7 @@ suite('INCLUDE autocompletion & Ctrl+Click Test Suite', () => {
 				undefined as unknown as vscode.CancellationToken,
 			)) as vscode.LocationLink[] | undefined;
 			assert.strictEqual(links?.length, 1);
-			assert.strictEqual(links[0].targetUri.fsPath, path.join(root, 'sub/nested.ink'));
+			assert.strictEqual(links[0].targetUri.toString(), vscode.Uri.file(path.join(root, 'sub/nested.ink')).toString());
 		});
 
 		test('a path pointing at a file that does not exist resolves to nothing, without throwing', async () => {
