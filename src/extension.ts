@@ -5,6 +5,7 @@ import {
     EventEmitter,
     type ExtensionContext,
     Hover,
+    IndentAction,
     l10n,
     languages,
     MarkdownString,
@@ -272,6 +273,34 @@ export function getMultilineBlockTypeKeywordAt(line: string, position: number): 
 }
 
 export function activate(context: ExtensionContext) {
+    let enterRules: ReturnType<typeof languages.setLanguageConfiguration> | undefined;
+    const configureEnterRules = () => {
+        enterRules?.dispose();
+        const docCommentStart = /^\s*\/\*\*(?!\/)([^*]|\*(?!\/))*$/;
+        const onEnterRules = [
+            {
+                beforeText: docCommentStart,
+                afterText: /^\s*\*\/\s*$/,
+                action: { appendText: " * ", indentAction: IndentAction.IndentOutdent },
+            },
+            { beforeText: docCommentStart, action: { appendText: " * ", indentAction: IndentAction.None } },
+        ];
+        if (workspace.getConfiguration("ink").get("continueChoicesOnEnter", true)) {
+            onEnterRules.push({
+                beforeText: /^\s*\*(?!\/).*/,
+                action: { appendText: "* ", indentAction: IndentAction.None },
+            });
+        }
+        enterRules = languages.setLanguageConfiguration("ink", { onEnterRules });
+    };
+    configureEnterRules();
+    context.subscriptions.push(
+        { dispose: () => enterRules?.dispose() },
+        workspace.onDidChangeConfiguration((event) => {
+            if (event.affectsConfiguration("ink.continueChoicesOnEnter")) configureEnterRules();
+        }),
+    );
+
     // Absorbs the one-time cost of loading @drincs/pixi-vn-ink's root export (needed for
     // checkPixiVnJsonSchemaValidation to see inside built-in hashtag commands) in the background,
     // as early as possible, instead of it being felt as a delay on whichever diagnostics pass

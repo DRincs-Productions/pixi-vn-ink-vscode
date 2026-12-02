@@ -9,5 +9,6 @@
   "ink.port.description": "Porta usata dal motore per le connessioni su localhost.",
   "ink.preview.title": "Anteprima del file corrente",
   "ink.runProject.title": "Esegui il progetto ink",
-  "ink.runFromKnot.title": "Esegui il progetto ink da questo knot"
+  "ink.runFromKnot.title": "Esegui il progetto ink da questo knot",
+  "ink.continueChoicesOnEnter.description": "Inserisce un altro asterisco quando premi Invio dopo una scelta."
 }
