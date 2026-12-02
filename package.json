@@ -102,6 +102,12 @@
           "type": "number",
           "default": 5173,
           "description": "%ink.port.description%"
+        },
+        "ink.continueChoicesOnEnter": {
+          "type": "boolean",
+          "default": true,
+          "scope": "window",
+          "description": "%ink.continueChoicesOnEnter.description%"
         }
       }
     },

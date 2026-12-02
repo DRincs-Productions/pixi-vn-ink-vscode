@@ -34,29 +34,5 @@
     ["\"", "\""],
     ["'", "'"]
   ],
-  "onEnterRules": [
-    {
-      "beforeText": "^\\s*/\\*\\*(?!/)([^*]|\\*(?!/))*$",
-      "afterText": "^\\s*\\*/\\s*$",
-      "action": {
-        "appendText": " * ",
-        "indent": "indentOutdent"
-      }
-    },
-    {
-      "beforeText": "^\\s*/\\*\\*(?!/)([^*]|\\*(?!/))*$",
-      "action": {
-        "appendText": " * ",
-        "indent": "none"
-      }
-    },
-    {
-      "beforeText": "^\\s*\\*(?!/).*",
-      "action": {
-        "appendText": "* ",
-        "indent": "none"
-      }
-    }
-  ],
   "wordPattern": "[^\\s]+(?: [^\\s]+)*"
 }
