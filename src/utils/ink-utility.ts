@@ -261,6 +261,7 @@ export function getRuntimeError(
     try {
         const compiler = new Compiler(text, {
             countAllVisits: true,
+            errorHandler: null,
             fileHandler: {
                 LoadInkFileContents: (filename: string) => filename,
                 ResolveInkFilename: (filename: string) => filename,
