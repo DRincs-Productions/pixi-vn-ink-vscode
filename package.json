@@ -2,7 +2,7 @@
   "name": "pixi-vn-ink-vscode",
   "displayName": "%ink.displayName%",
   "description": "%ink.description%",
-  "version": "0.6.2",
+  "version": "1.0.0",
   "l10n": "./l10n",
   "repository": {
     "type": "git",
@@ -171,7 +171,7 @@
     "lint": "biome lint",
     "check": "biome check",
     "format": "biome format --write",
-    "test": "bun run compile-tests && bun run compile && vscode-test"
+    "test": "bun run compile-tests && bun run compile && vscode-test --fail-zero"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",

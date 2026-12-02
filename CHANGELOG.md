@@ -4,6 +4,18 @@ All notable changes to the "pixi-vn-ink-vscode" extension will be documented in 
 
 Check [Keep a Changelog](http://keepachangelog.com/) for guidelines.
 
+## [1.0.0] - 2026-12-02
+
+### Added
+
+- Ink files warn when a literal HTTP or HTTPS URL needs its scheme escaped. The editor offers **Escape URL for Ink** as a quick fix, and escaped URLs open through VS Code's native link gesture. Comments are excluded.
+- Set `ink.continueChoicesOnEnter` to `false` to stop Enter inserting another asterisk after a choice. The setting is enabled by default.
+
+### Changed
+
+- The extension and preview use Bun for installs and builds, with a shared lockfile.
+- Updated Pixi'VN Ink to 1.4.2 and Pixi'VN to 1.9.11, and migrated the preview to the updated narration API.
+
 [0.6.1] - 2026-07-18
 
 ### Added
