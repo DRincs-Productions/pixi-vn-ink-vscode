@@ -189,12 +189,12 @@ while (!isEnd && narration.canContinue && steps < MAX_STEPS) {
 
     if (!isEnd && !narration.canContinue && narration.isRequiredInput) {
         if (inputAnswer === undefined) break;
-        narration.inputValue = inputAnswer;
+        narration.input.value = inputAnswer;
         continue;
     }
 
-    if (!isEnd && !narration.canContinue && narration.choices?.length) {
-        await narration.selectChoice(narration.choices[0], {});
+    if (!isEnd && !narration.canContinue && narration.choices.list?.length) {
+        await narration.choices.select(narration.choices.list[0], {});
         steps++;
         recordNoticeIfAny();
     }

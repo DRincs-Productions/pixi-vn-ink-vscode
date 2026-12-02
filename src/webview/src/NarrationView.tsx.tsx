@@ -96,7 +96,7 @@ function nextChoices(
 }
 
 function pushPixiHistory(history: HistoryItem[], tags: string[] | null) {
-    const choices: Choice[] | undefined = narration.choices?.map((c) => ({
+    const choices: Choice[] | undefined = narration.choices.list?.map((c) => ({
         index: c.choiceIndex,
         // pixi-vn's own glue handling (unlike raw inkjs) hands us each glued fragment as its own
         // array entry without folding adjacent whitespace back together, so a plain "" join can
@@ -112,7 +112,7 @@ function pushPixiHistory(history: HistoryItem[], tags: string[] | null) {
     if (Array.isArray(text)) {
         text = text.join(" ");
     }
-    // `narration.inputValue` may already hold the ink tag's `default ...` value the moment the
+    // `narration.input.value` may already hold the ink tag's `default ...` value the moment the
     // pause happens (before the player has typed or submitted anything) — that's surfaced as
     // `defaultValue` (to pre-fill the editable field), but left out of `input` so the "you
     // answered X" line doesn't render before the player actually has. `input` is filled in once
@@ -120,8 +120,8 @@ function pushPixiHistory(history: HistoryItem[], tags: string[] | null) {
     // below when replaying an already-answered input from history.
     const inputRequest = narration.isRequiredInput
         ? {
-              type: narration.inputType as "text" | "number",
-              defaultValue: narration.inputValue as string | number | undefined,
+              type: narration.input.type as "text" | "number",
+              defaultValue: narration.input.value as string | number | undefined,
           }
         : undefined;
     history.push({ dialogue: text, choices, tags, inputRequest, character });
@@ -213,17 +213,17 @@ async function nextChoicesPixi(
         if (!narration.canContinue && (listChoices.length > 0 || listInputs.length > 0)) {
             if (narration.isRequiredInput) {
                 const input = listInputs.shift();
-                narration.inputValue = input;
+                narration.input.value = input;
                 history[history.length - 1].inputRequest = {
-                    type: narration.inputType as "text" | "number",
+                    type: narration.input.type as "text" | "number",
                     input: input,
                 };
                 await narration.continue({});
             } else {
                 const choiceIndex = listChoices.shift();
-                const choice = narration.choices?.find((c) => c.choiceIndex === choiceIndex);
+                const choice = narration.choices.list?.find((c) => c.choiceIndex === choiceIndex);
                 history[history.length - 1].choice = choiceIndex;
-                await narration.selectChoice(choice!, {});
+                await narration.choices.select(choice!, {});
             }
             stopped = recordStep();
             if (stopped) break;
@@ -444,14 +444,14 @@ export default function NarrationView() {
         switch (engine) {
             case "pixi-vn": {
                 let newHistory = [...history];
-                const pixiChoice = narration.choices?.find((c) => c.choiceIndex === choice.index);
+                const pixiChoice = narration.choices.list?.find((c) => c.choiceIndex === choice.index);
                 if (!pixiChoice) return;
                 if (newHistory.length > 0) {
                     newHistory[newHistory.length - 1].choice = choice.index;
                 }
                 setOldChoices((oldChoices) => [...oldChoices, choice.index]);
                 newHistory = await nextChoicesPixi(
-                    () => narration.selectChoice(pixiChoice, {}),
+                    () => narration.choices.select(pixiChoice, {}),
                     newHistory,
                 );
                 setHistory(newHistory);
@@ -497,7 +497,7 @@ export default function NarrationView() {
                         inputRequest: { type: lastItem.inputRequest.type, input: value },
                     };
                 }
-                narration.inputValue = value;
+                narration.input.value = value;
                 setOldChoices((values) => [...values, { type: "input", value: value }]);
                 newHistory = await nextChoicesPixi(() => narration.continue({}), newHistory);
                 setHistory(newHistory);

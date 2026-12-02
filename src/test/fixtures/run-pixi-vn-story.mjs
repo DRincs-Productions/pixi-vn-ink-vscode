@@ -69,8 +69,8 @@ Game.onEnd(() => {
 await narration.call(PIXI_VN_START_LABEL, {});
 
 let steps = 0;
-let maxChoiceCountSeen = narration.choices?.length ?? 0;
-// What `narration.inputValue` already held (e.g. the ink tag's `default ...`) the very first time
+let maxChoiceCountSeen = narration.choices.list?.length ?? 0;
+// What `narration.input.value` already held (e.g. the ink tag's `default ...`) the very first time
 // the story paused for input, before any answer was supplied — this is what a fresh preview must
 // not mistake for an already-confirmed answer.
 let defaultValueAtFirstPause;
@@ -79,23 +79,23 @@ let pausedForUnansweredInput = false;
 while (!isEnd && narration.canContinue && steps < MAX_STEPS) {
     await narration.continue({});
     steps++;
-    maxChoiceCountSeen = Math.max(maxChoiceCountSeen, narration.choices?.length ?? 0);
+    maxChoiceCountSeen = Math.max(maxChoiceCountSeen, narration.choices.list?.length ?? 0);
 
     if (!isEnd && !narration.canContinue && narration.isRequiredInput) {
         if (defaultValueAtFirstPause === undefined) {
-            defaultValueAtFirstPause = narration.inputValue;
+            defaultValueAtFirstPause = narration.input.value;
         }
         if (inputAnswer === undefined) {
             pausedForUnansweredInput = true;
             break;
         }
-        narration.inputValue = inputAnswer;
+        narration.input.value = inputAnswer;
         continue;
     }
 
-    if (!isEnd && !narration.canContinue && narration.choices?.length) {
-        const choice = narration.choices[0];
-        await narration.selectChoice(choice, {});
+    if (!isEnd && !narration.canContinue && narration.choices.list?.length) {
+        const choice = narration.choices.list[0];
+        await narration.choices.select(choice, {});
         steps++;
     }
 }
@@ -111,7 +111,7 @@ console.log(
         isRequiredInput: narration.isRequiredInput,
         pausedForUnansweredInput,
         defaultValueAtFirstPause: defaultValueAtFirstPause ?? null,
-        choiceCount: narration.choices?.length ?? null,
+        choiceCount: narration.choices.list?.length ?? null,
         maxChoiceCountSeen,
         lastText: Array.isArray(text) ? text.join("") : (text ?? null),
         lastTags: tags,

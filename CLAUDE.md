@@ -16,4 +16,4 @@ Every piece of text shown to the user in the UI (hover popups, diagnostics/warni
 
 ## Biome
 
-This project is linted and formatted with Biome (`npm run lint`, `npm run check`, `npm run format`), configured via the root `biome.json`. Before considering any change done, run `npm run lint` (or `npm run check`) and make sure it doesn't report new errors — fix them rather than leaving them for later. The `pixi-vn-ink/` directory is a separate, untracked project with its own `biome.json` and is excluded from the root config; don't try to lint it as part of this repo.
+This project is linted and formatted with Biome (`bun run lint`, `bun run check`, `bun run format`), configured via the root `biome.json`. Before considering any change done, run `bun run lint` (or `bun run check`) and make sure it doesn't report new errors — fix them rather than leaving them for later. The `pixi-vn-ink/` directory is a separate, untracked project with its own `biome.json` and is excluded from the root config; don't try to lint it as part of this repo.

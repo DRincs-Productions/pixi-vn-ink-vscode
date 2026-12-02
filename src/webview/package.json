@@ -12,10 +12,11 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@drincs/pixi-vn": "^1.8.23",
-    "@drincs/pixi-vn-ink": "^1.1.4",
+    "@drincs/pixi-vn": "^1.9.11",
+    "@drincs/pixi-vn-ink": "^1.4.2",
     "@radix-ui/react-scroll-area": "^1.2.10",
     "@radix-ui/react-separator": "^1.1.8",
+    "@radix-ui/react-slot": "^1.5.0",
     "@radix-ui/react-tooltip": "^1.2.8",
     "@tailwindcss/vite": "^4.2.4",
     "autoprefixer": "^10.5.0",
@@ -32,10 +33,11 @@
     "tailwind-animations": "^1.0.1",
     "tailwind-merge": "^3.5.0",
     "tailwind-variants": "^3.2.2",
-    "tailwindcss": "^4.2.4"
+    "tailwindcss": "^4.2.4",
+    "zod": "^4.4.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.4.14",
+    "@biomejs/biome": "^2.6.9",
     "@tailwindcss/typography": "^0.5.20",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
