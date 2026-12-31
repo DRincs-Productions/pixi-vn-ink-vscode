@@ -4,6 +4,12 @@ All notable changes to the "pixi-vn-ink-vscode" extension will be documented in 
 
 Check [Keep a Changelog](http://keepachangelog.com/) for guidelines.
 
+## [1.0.1] - 2026-12-31
+
+### Changed
+
+- Updated Pixi'VN Ink to 1.6.3 and Pixi'VN to 1.10.5, and moved the preview to the current input API.
+
 ## [1.0.0] - 2026-12-02
 
 ### Added

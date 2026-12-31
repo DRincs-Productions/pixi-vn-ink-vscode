@@ -83,7 +83,7 @@ while (!isEnd && narration.canContinue && steps < MAX_STEPS) {
     steps++;
     maxChoiceCountSeen = Math.max(maxChoiceCountSeen, narration.choices.list?.length ?? 0);
 
-    if (!isEnd && !narration.canContinue && narration.isRequiredInput) {
+    if (!isEnd && !narration.canContinue && narration.input.isRequired) {
         if (defaultValueAtFirstPause === undefined) {
             defaultValueAtFirstPause = narration.input.value;
         }
@@ -110,7 +110,7 @@ console.log(
         hitStepCap: steps >= MAX_STEPS,
         isEnd,
         canContinue: narration.canContinue,
-        isRequiredInput: narration.isRequiredInput,
+        isRequiredInput: narration.input.isRequired,
         pausedForUnansweredInput,
         defaultValueAtFirstPause: defaultValueAtFirstPause ?? null,
         choiceCount: narration.choices.list?.length ?? null,

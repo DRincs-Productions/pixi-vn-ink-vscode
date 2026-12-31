@@ -2,7 +2,7 @@
   "name": "pixi-vn-ink-vscode",
   "displayName": "%ink.displayName%",
   "description": "%ink.description%",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "l10n": "./l10n",
   "repository": {
     "type": "git",
@@ -175,8 +175,8 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",
-    "@drincs/pixi-vn": "^1.9.11",
-    "@drincs/pixi-vn-ink": "^1.4.2",
+    "@drincs/pixi-vn": "^1.10.5",
+    "@drincs/pixi-vn-ink": "^1.6.3",
     "@types/mocha": "^10.0.10",
     "@types/node": "25.6.2",
     "@types/vscode": "1.103.0",

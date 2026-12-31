@@ -118,7 +118,7 @@ function pushPixiHistory(history: HistoryItem[], tags: string[] | null) {
     // answered X" line doesn't render before the player actually has. `input` is filled in once
     // the answer is truly confirmed: by `submitInput` for a live answer, or by the replay branch
     // below when replaying an already-answered input from history.
-    const inputRequest = narration.isRequiredInput
+    const inputRequest = narration.input.isRequired
         ? {
               type: narration.input.type as "text" | "number",
               defaultValue: narration.input.value as string | number | undefined,
@@ -211,7 +211,7 @@ async function nextChoicesPixi(
     ) {
         tags = [];
         if (!narration.canContinue && (listChoices.length > 0 || listInputs.length > 0)) {
-            if (narration.isRequiredInput) {
+            if (narration.input.isRequired) {
                 const input = listInputs.shift();
                 narration.input.value = input;
                 history[history.length - 1].inputRequest = {

@@ -12,8 +12,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@drincs/pixi-vn": "^1.9.11",
-    "@drincs/pixi-vn-ink": "^1.4.2",
+    "@drincs/pixi-vn": "^1.10.5",
+    "@drincs/pixi-vn-ink": "^1.6.3",
     "@radix-ui/react-scroll-area": "^1.2.10",
     "@radix-ui/react-separator": "^1.1.8",
     "@radix-ui/react-slot": "^1.5.0",

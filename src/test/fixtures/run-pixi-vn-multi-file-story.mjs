@@ -189,7 +189,7 @@ while (!isEnd && narration.canContinue && steps < MAX_STEPS) {
     steps++;
     recordNoticeIfAny();
 
-    if (!isEnd && !narration.canContinue && narration.isRequiredInput) {
+    if (!isEnd && !narration.canContinue && narration.input.isRequired) {
         if (inputAnswer === undefined) break;
         narration.input.value = inputAnswer;
         continue;
